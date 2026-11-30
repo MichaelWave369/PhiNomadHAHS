@@ -18,3 +18,4 @@ jobs:
       - run: node contact-demo.mjs
       - run: node stabilization-demo.mjs
       - run: node marine-demo.mjs
+      - run: node paddle-demo.mjs
