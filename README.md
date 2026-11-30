@@ -18,6 +18,9 @@ Two dynamic coordinates for shell and offset cabin; gravity, equal-and-opposite 
 ## R0.5 — First marine experiment
 A separate sealed-sphere surrogate solves static displacement, freeboard, reserve buoyancy, gravity righting moments, and constrained surge/roll with imposed thrust and drag. Retained-water mass sensitivity includes an overload refusal. See [marine model and limits](docs/marine.md). No actual shell-driven water propulsion, flooding dynamics or nested cabin motion is established.
 
+## R0.5.1 — Sixfold paddle coupling
+Six rotating tangential-drag paddles produce modeled water forces and reaction torque, coupled to a dynamically solved eccentric cabin and internal motor. Reuses spherical flotation; fixed heave and empirical drag remain assumptions. See [paddle model and limits](docs/paddles.md). No hardware or land-water transition validated.
+
 Requires Node.js 22+; no dependencies.
 ```sh
 node --test
@@ -26,6 +29,7 @@ node nested-demo.mjs
 node contact-demo.mjs
 node stabilization-demo.mjs
 node marine-demo.mjs
+node paddle-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.
