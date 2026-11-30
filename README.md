@@ -30,6 +30,9 @@ Six rate-limited radial segment footprints, mode-dependent demand mapping, exact
 ## R0.5.4 — Coupled variable-geometry dynamics
 Ten planar coordinates couple six moving radial masses with rotor, cabin and translation; individual ground and fluid forces, variable inertia and separate actuator work are solved. Stroke exits refuse rather than clipping. See [variable dynamics and limits](docs/variable-dynamics.md). Physical demonstrator remains unqualified.
 
+## R0.5.5 — Passive load-bearing articulation
+Passive radial springs and damped pre-limit bumpers, separate energy accounting and scheduled dual-drive cutoff. Original failed shore control retained. See [load-bearing model and limits](docs/load-bearing.md). No rigid lock, real brake or hardware qualification.
+
 Requires Node.js 22+; no dependencies.
 ```sh
 node --test
@@ -42,6 +45,7 @@ node paddle-demo.mjs
 node shore-demo.mjs
 node articulation-demo.mjs
 node variable-demo.mjs
+node load-bearing-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.
