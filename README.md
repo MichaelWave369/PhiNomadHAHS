@@ -33,6 +33,9 @@ Ten planar coordinates couple six moving radial masses with rotor, cabin and tra
 ## R0.5.5 — Passive load-bearing articulation
 Passive radial springs and damped pre-limit bumpers, separate energy accounting and scheduled dual-drive cutoff. Original failed shore control retained. See [load-bearing model and limits](docs/load-bearing.md). No rigid lock, real brake or hardware qualification.
 
+## R0.5.6 — Finite mechanical restraint and fault injection
+Energy-accounted radial and relative rotor braking, single-servo disable and scheduled outage, measured drift and numerical negative controls. See [fault-restraint model and limits](docs/fault-restraint.md). No rigid hold or emergency arrest guarantee.
+
 Requires Node.js 22+; no dependencies.
 ```sh
 node --test
@@ -46,6 +49,7 @@ node shore-demo.mjs
 node articulation-demo.mjs
 node variable-demo.mjs
 node load-bearing-demo.mjs
+node fault-restraint-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.
