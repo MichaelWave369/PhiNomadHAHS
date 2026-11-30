@@ -21,6 +21,9 @@ A separate sealed-sphere surrogate solves static displacement, freeboard, reserv
 ## R0.5.1 — Sixfold paddle coupling
 Six rotating tangential-drag paddles produce modeled water forces and reaction torque, coupled to a dynamically solved eccentric cabin and internal motor. Reuses spherical flotation; fixed heave and empirical drag remain assumptions. See [paddle model and limits](docs/paddles.md). No hardware or land-water transition validated.
 
+## R0.5.2 — Shore transition and abrupt outage
+One planar trajectory combines compliant ramp contact, spherical buoyancy, six effective paddle forces, vertical motion and independently solved cabin angle. An exact scheduled motor cutoff splits integration steps. See [shore model and limits](docs/shore.md). Geometry, contact and fluid assumptions remain idealized; no physical demonstrator is qualified.
+
 Requires Node.js 22+; no dependencies.
 ```sh
 node --test
@@ -30,6 +33,7 @@ node contact-demo.mjs
 node stabilization-demo.mjs
 node marine-demo.mjs
 node paddle-demo.mjs
+node shore-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.
