@@ -16,3 +16,4 @@ jobs:
       - run: node demo.mjs
       - run: node nested-demo.mjs
       - run: node contact-demo.mjs
+      - run: node stabilization-demo.mjs
