@@ -39,6 +39,9 @@ Energy-accounted radial and relative rotor braking, single-servo disable and sch
 ## R0.5.7 — Momentum-accounted radial locking
 Ideal single radial constraint with inelastic engagement impulse, sustained reaction limits, lock drift and outage evidence. See [constraint-lock model and limits](docs/constraint-lock.md). No physical latch or emergency arrest qualification.
 
+## R0.5.8 — Distributed locking and scheduled release
+Coupled multi-constraint impulse/reaction solve, per-segment drift, load-gated release and persistent servo disable. See [distributed locking and limits](docs/distributed-lock.md). No autonomous recovery or hardware qualification.
+
 Requires Node.js 22+; no dependencies.
 ```sh
 node --test
@@ -54,6 +57,7 @@ node variable-demo.mjs
 node load-bearing-demo.mjs
 node fault-restraint-demo.mjs
 node constraint-lock-demo.mjs
+node distributed-lock-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.

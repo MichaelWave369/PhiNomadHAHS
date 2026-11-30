@@ -57,9 +57,10 @@ function dynamics(y,p,radialSupport,restraint,includeMass=false){
  rotorInertia+=p.segmentMass*r*r;ground(o,p.footprint);
  const wet=Math.max(0,Math.min(1,(p.waterLevel-o.pz)/p.wetBand)),d=p.paddleDrag*wet*Math.hypot(o.vx,o.vz);
  force(o,-d*o.vx,-d*o.vz);fluidLoss+=d*(o.vx*o.vx+o.vz*o.vz);wetCount+=wet;
- const radial=p.powered&&restraint?.disabledSegment!==i?Math.max(-p.maxForce,Math.min(p.maxForce,p.radialK*(p.goal[i]-r)-p.radialD*rd)):0;
+ const disabled=restraint?.disabledSegment===i||restraint?.disabledSegments?.includes(i);
+ const radial=p.powered&&!disabled?Math.max(-p.maxForce,Math.min(p.maxForce,p.radialK*(p.goal[i]-r)-p.radialD*rd)):0;
  F[i+4]+=radial;radialWork+=radial*rd;
- if(restraint){const f=restraint.radialBrake(i,rd);F[i+4]+=f;radialBrakeLoss-=f*rd;peakBrakeForce=Math.max(peakBrakeForce,Math.abs(f));if(restraint.disabledSegment===i)disabledMotorWork+=radial*rd;}
+ if(restraint){const f=restraint.radialBrake(i,rd);F[i+4]+=f;radialBrakeLoss-=f*rd;peakBrakeForce=Math.max(peakBrakeForce,Math.abs(f));if(disabled)disabledMotorWork+=radial*rd;}
  if(radialSupport){const s=radialSupport(r,rd,p,i);F[i+4]+=s.force;E+=s.potential;supportLoss+=s.loss;peakSupportForce=Math.max(peakSupportForce,Math.abs(s.force));peakStopForce=Math.max(peakStopForce,s.stopForce);}
  }
  const motor=p.powered?Math.max(-p.maxTorque,Math.min(p.maxTorque,p.drive+p.kp*Math.sin(b)+p.kd*bd)):0,tau=motor-p.bearingDamping*(w-bd);
