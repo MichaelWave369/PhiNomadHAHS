@@ -42,6 +42,9 @@ Ideal single radial constraint with inelastic engagement impulse, sustained reac
 ## R0.5.8 — Distributed locking and scheduled release
 Coupled multi-constraint impulse/reaction solve, per-segment drift, load-gated release and persistent servo disable. See [distributed locking and limits](docs/distributed-lock.md). No autonomous recovery or hardware qualification.
 
+## R0.5.9 — Sampled supervisory control
+Deterministic simulated state feedback, rate-gated locks, conditional release, persistent fault isolation and latched power trips. See [supervisor model and limits](docs/supervisor.md). No physical safety qualification.
+
 Requires Node.js 22+; no dependencies.
 ```sh
 node --test
@@ -58,6 +61,7 @@ node load-bearing-demo.mjs
 node fault-restraint-demo.mjs
 node constraint-lock-demo.mjs
 node distributed-lock-demo.mjs
+node supervisor-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.

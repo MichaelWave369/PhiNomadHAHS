@@ -26,3 +26,4 @@ jobs:
       - run: node fault-restraint-demo.mjs
       - run: node constraint-lock-demo.mjs
       - run: node distributed-lock-demo.mjs
+      - run: node supervisor-demo.mjs
