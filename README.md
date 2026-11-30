@@ -13,7 +13,10 @@ Concentric sixfold annuli have independent prescribed phases and bounded amplitu
 A separate smooth convex support-function surrogate rolls under ideal applied torque, gravity and damping, checking sampled contact constraints and accounting for energy against a circular baseline. See [contact model](docs/contact-dynamics.md).
 
 ## R0.4 — Coupled stabilization experiment
-Two dynamic coordinates for shell and offset cabin; gravity, equal-and-opposite internal motor torque, passive bearing damping, bounded attitude feedback and energy accounting. Compare drive-only, feedback and separately initialized unpowered motion. See [stabilization model and limits](docs/stabilization.md). These are planar surrogates, not full nested assembly dynamics. Uneven terrain, 3D interference, abrupt power loss, water and occupancy safety remain unresolved.
+Two dynamic coordinates for shell and offset cabin; gravity, equal-and-opposite internal motor torque, passive bearing damping, bounded attitude feedback and energy accounting. Compare drive-only, feedback and separately initialized unpowered motion. See [stabilization model and limits](docs/stabilization.md). These are planar surrogates, not full nested assembly dynamics. Uneven terrain, 3D interference, abrupt power loss and occupancy safety remain unresolved.
+
+## R0.5 — First marine experiment
+A separate sealed-sphere surrogate solves static displacement, freeboard, reserve buoyancy, gravity righting moments, and constrained surge/roll with imposed thrust and drag. Retained-water mass sensitivity includes an overload refusal. See [marine model and limits](docs/marine.md). No actual shell-driven water propulsion, flooding dynamics or nested cabin motion is established.
 
 Requires Node.js 22+; no dependencies.
 ```sh
@@ -22,6 +25,7 @@ node demo.mjs
 node nested-demo.mjs
 node contact-demo.mjs
 node stabilization-demo.mjs
+node marine-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.
