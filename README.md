@@ -45,6 +45,9 @@ Coupled multi-constraint impulse/reaction solve, per-segment drift, load-gated r
 ## R0.5.9 — Sampled supervisory control
 Deterministic simulated state feedback, rate-gated locks, conditional release, persistent fault isolation and latched power trips. See [supervisor model and limits](docs/supervisor.md). No physical safety qualification.
 
+## R0.5.10 — Sensory integrity and runtime assurance
+Timestamp/sequence guard, simulated watchdog and tilt disagreement, sampled low-load dwell, command interlock and deterministic in-memory replay. See [runtime assurance and limits](docs/runtime-assurance.md). No hardware qualification.
+
 Requires Node.js 22+; no dependencies.
 ```sh
 node --test
@@ -62,6 +65,7 @@ node fault-restraint-demo.mjs
 node constraint-lock-demo.mjs
 node distributed-lock-demo.mjs
 node supervisor-demo.mjs
+node runtime-assurance-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.
