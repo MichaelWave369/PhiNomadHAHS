@@ -10,7 +10,10 @@ The original 2D six-lobed radial envelope measures conservative geometric cleara
 Concentric sixfold annuli have independent prescribed phases and bounded amplitudes. The model computes exact continuous radial overlap and an all-state non-intersection certificate, and demonstrates a collision missed by endpoint-only checks. See [nested-motion mathematics and limits](docs/nested-motion.md).
 
 ## R0.3 — First ground-contact dynamics experiment
-A separate, smooth convex sixfold support-function surrogate rolls under ideal applied torque, gravity and damping. It checks sampled friction and normal-force constraints, accounts for energy and compares against a circular baseline. See [contact model and limitations](docs/contact-dynamics.md). This is not dynamics of the nested assembly; actual cabin stabilization, internal drive reaction, irregular terrain and water remain unsolved. No human occupancy suitability is established.
+A separate smooth convex support-function surrogate rolls under ideal applied torque, gravity and damping, checking sampled contact constraints and accounting for energy against a circular baseline. See [contact model](docs/contact-dynamics.md).
+
+## R0.4 — Coupled stabilization experiment
+Two dynamic coordinates for shell and offset cabin; gravity, equal-and-opposite internal motor torque, passive bearing damping, bounded attitude feedback and energy accounting. Compare drive-only, feedback and separately initialized unpowered motion. See [stabilization model and limits](docs/stabilization.md). These are planar surrogates, not full nested assembly dynamics. Uneven terrain, 3D interference, abrupt power loss, water and occupancy safety remain unresolved.
 
 Requires Node.js 22+; no dependencies.
 ```sh
@@ -18,6 +21,7 @@ node --test
 node demo.mjs
 node nested-demo.mjs
 node contact-demo.mjs
+node stabilization-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.
