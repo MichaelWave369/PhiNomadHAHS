@@ -24,9 +24,10 @@ function water(z,p){
  return {volume,full,force:p.rho*p.gravity*volume,potential:p.rho*p.gravity*(Math.PI*(R*a**3/3-a**4/12)+full*Math.max(0,d-2*R))};
 }
 
-function dynamics(y,p){
+function dynamics(y,p,radialSupport){
  const n=10,q=y.slice(0,n),v=y.slice(n,2*n),[x,z,phi,b]=q,[u,j,w,bd]=v;
  const A=Array.from({length:n},()=>Array(n).fill(0)),F=Array(n).fill(0),zero=()=>Array(n).fill(0),dot=(a,b)=>a.reduce((s,k,i)=>s+k*b[i],0);
+ let supportLoss=0,peakSupportForce=0,peakStopForce=0;
  let E=0,groundLoss=0,fluidLoss=0,maxPen=0,contactCount=0,wetCount=0,rotorInertia=p.shellInertia,radialWork=0;
  const k=Math.hypot(1,p.slope),nx=-p.slope/k,nz=1/k,tx=1/k,tz=p.slope/k;
  function point(m,px,pz,Jx,Jz,biasX,biasZ){
@@ -58,12 +59,14 @@ function dynamics(y,p){
  force(o,-d*o.vx,-d*o.vz);fluidLoss+=d*(o.vx*o.vx+o.vz*o.vz);wetCount+=wet;
  const radial=p.powered?Math.max(-p.maxForce,Math.min(p.maxForce,p.radialK*(p.goal[i]-r)-p.radialD*rd)):0;
  F[i+4]+=radial;radialWork+=radial*rd;
+ if(radialSupport){const s=radialSupport(r,rd,p,i);F[i+4]+=s.force;E+=s.potential;supportLoss+=s.loss;peakSupportForce=Math.max(peakSupportForce,Math.abs(s.force));peakStopForce=Math.max(peakStopForce,s.stopForce);}
  }
  const motor=p.powered?Math.max(-p.maxTorque,Math.min(p.maxTorque,p.drive+p.kp*Math.sin(b)+p.kd*bd)):0,tau=motor-p.bearingDamping*(w-bd);
  F[2]+=tau;F[3]-=tau;
  const acc=solve(A,F),derivative=[...v,...acc,motor*(w-bd),radialWork,groundLoss,fluidLoss,p.bearingDamping*(w-bd)**2];
+ if(radialSupport)derivative.push(supportLoss);
  if(![E,...derivative].every(Number.isFinite))throw new RangeError("nonfinite dynamics");
- return {derivative,E,rotorInertia,maxPen,contactCount,wetCount,mode:contactCount>0?(h.volume>0||wetCount>0?"mixed":"land"):(h.volume>0||wetCount>0?"water":"air")};
+ return {derivative,E,rotorInertia,maxPen,contactCount,wetCount,...(radialSupport?{peakSupportForce,peakStopForce}:{}),mode:contactCount>0?(h.volume>0||wetCount>0?"mixed":"land"):(h.volume>0||wetCount>0?"water":"air")};
 }
 
 function run(input={}){
