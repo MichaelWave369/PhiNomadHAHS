@@ -24,6 +24,9 @@ Six rotating tangential-drag paddles produce modeled water forces and reaction t
 ## R0.5.2 — Shore transition and abrupt outage
 One planar trajectory combines compliant ramp contact, spherical buoyancy, six effective paddle forces, vertical motion and independently solved cabin angle. An exact scheduled motor cutoff splits integration steps. See [shore model and limits](docs/shore.md). Geometry, contact and fluid assumptions remain idealized; no physical demonstrator is qualified.
 
+## R0.5.3 — Independent adaptive articulation
+Six rate-limited radial segment footprints, mode-dependent demand mapping, exact synchronized 2D swept clearance, simulated jam/power-cut latching and a resisting-work proxy. See [articulation model and limits](docs/articulation.md). Not coupled to the shore forces; no physical fail-safe or hardware qualification.
+
 Requires Node.js 22+; no dependencies.
 ```sh
 node --test
@@ -34,6 +37,7 @@ node stabilization-demo.mjs
 node marine-demo.mjs
 node paddle-demo.mjs
 node shore-demo.mjs
+node articulation-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.
