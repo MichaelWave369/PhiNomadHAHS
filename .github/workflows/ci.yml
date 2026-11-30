@@ -23,3 +23,4 @@ jobs:
       - run: node articulation-demo.mjs
       - run: node variable-demo.mjs
       - run: node load-bearing-demo.mjs
+      - run: node fault-restraint-demo.mjs
