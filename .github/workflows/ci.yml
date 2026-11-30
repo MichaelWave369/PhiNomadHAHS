@@ -27,3 +27,4 @@ jobs:
       - run: node constraint-lock-demo.mjs
       - run: node distributed-lock-demo.mjs
       - run: node supervisor-demo.mjs
+      - run: node runtime-assurance-demo.mjs
