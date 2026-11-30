@@ -24,7 +24,7 @@ function water(z,p){
  return {volume,full,force:p.rho*p.gravity*volume,potential:p.rho*p.gravity*(Math.PI*(R*a**3/3-a**4/12)+full*Math.max(0,d-2*R))};
 }
 
-function dynamics(y,p,radialSupport,restraint){
+function dynamics(y,p,radialSupport,restraint,includeMass=false){
  const n=10,q=y.slice(0,n),v=y.slice(n,2*n),[x,z,phi,b]=q,[u,j,w,bd]=v;
  const A=Array.from({length:n},()=>Array(n).fill(0)),F=Array(n).fill(0),zero=()=>Array(n).fill(0),dot=(a,b)=>a.reduce((s,k,i)=>s+k*b[i],0);
  let supportLoss=0,peakSupportForce=0,peakStopForce=0,radialBrakeLoss=0,rotorBrakeLoss=0,peakBrakeForce=0,brakeTorque=0,disabledMotorWork=0;
@@ -69,7 +69,7 @@ function dynamics(y,p,radialSupport,restraint){
  if(radialSupport)derivative.push(supportLoss);
  if(restraint){if(!radialSupport)throw new RangeError('restraint requires radial support');derivative.push(radialBrakeLoss,rotorBrakeLoss,disabledMotorWork);}
  if(![E,...derivative].every(Number.isFinite))throw new RangeError("nonfinite dynamics");
- return {derivative,E,rotorInertia,maxPen,contactCount,wetCount,...(radialSupport?{peakSupportForce,peakStopForce}:{}),...(restraint?{peakBrakeForce,brakeTorque}:{}),mode:contactCount>0?(h.volume>0||wetCount>0?"mixed":"land"):(h.volume>0||wetCount>0?"water":"air")};
+ return {derivative,E,...(includeMass?{massMatrix:A}:{}),rotorInertia,maxPen,contactCount,wetCount,...(radialSupport?{peakSupportForce,peakStopForce}:{}),...(restraint?{peakBrakeForce,brakeTorque}:{}),mode:contactCount>0?(h.volume>0||wetCount>0?"mixed":"land"):(h.volume>0||wetCount>0?"water":"air")};
 }
 
 function run(input={}){

@@ -24,3 +24,4 @@ jobs:
       - run: node variable-demo.mjs
       - run: node load-bearing-demo.mjs
       - run: node fault-restraint-demo.mjs
+      - run: node constraint-lock-demo.mjs

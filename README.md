@@ -36,6 +36,9 @@ Passive radial springs and damped pre-limit bumpers, separate energy accounting 
 ## R0.5.6 — Finite mechanical restraint and fault injection
 Energy-accounted radial and relative rotor braking, single-servo disable and scheduled outage, measured drift and numerical negative controls. See [fault-restraint model and limits](docs/fault-restraint.md). No rigid hold or emergency arrest guarantee.
 
+## R0.5.7 — Momentum-accounted radial locking
+Ideal single radial constraint with inelastic engagement impulse, sustained reaction limits, lock drift and outage evidence. See [constraint-lock model and limits](docs/constraint-lock.md). No physical latch or emergency arrest qualification.
+
 Requires Node.js 22+; no dependencies.
 ```sh
 node --test
@@ -50,6 +53,7 @@ node articulation-demo.mjs
 node variable-demo.mjs
 node load-bearing-demo.mjs
 node fault-restraint-demo.mjs
+node constraint-lock-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.
