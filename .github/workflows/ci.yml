@@ -21,3 +21,4 @@ jobs:
       - run: node paddle-demo.mjs
       - run: node shore-demo.mjs
       - run: node articulation-demo.mjs
+      - run: node variable-demo.mjs

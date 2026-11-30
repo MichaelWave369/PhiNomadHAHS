@@ -27,6 +27,9 @@ One planar trajectory combines compliant ramp contact, spherical buoyancy, six e
 ## R0.5.3 — Independent adaptive articulation
 Six rate-limited radial segment footprints, mode-dependent demand mapping, exact synchronized 2D swept clearance, simulated jam/power-cut latching and a resisting-work proxy. See [articulation model and limits](docs/articulation.md). Not coupled to the shore forces; no physical fail-safe or hardware qualification.
 
+## R0.5.4 — Coupled variable-geometry dynamics
+Ten planar coordinates couple six moving radial masses with rotor, cabin and translation; individual ground and fluid forces, variable inertia and separate actuator work are solved. Stroke exits refuse rather than clipping. See [variable dynamics and limits](docs/variable-dynamics.md). Physical demonstrator remains unqualified.
+
 Requires Node.js 22+; no dependencies.
 ```sh
 node --test
@@ -38,6 +41,7 @@ node marine-demo.mjs
 node paddle-demo.mjs
 node shore-demo.mjs
 node articulation-demo.mjs
+node variable-demo.mjs
 ```
 
 See [architecture](docs/architecture.md), [research roadmap](docs/roadmap.md) and [safety boundaries](docs/safety.md). Existing license retained.
